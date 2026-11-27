@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frases Poderosas — Bíblia, Filosofia, Guerra e Latim</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  /* ============ PALETA: vinho, vermelho, branco, preto e amarelo ============ */
+  :root {
+    --preto: #060404;
+    --preto-2: #0d0708;
+    --vinho: #6d0f14;
+    --vinho-2: #8e1b1f;
+    --vermelho: #d81e35;
+    --vermelho-claro: #ff8a97;
+    --amarelo: #ffd54a;
+    --ouro: #f5c542;
+    --branco: #f8f3ea;
+    --texto-suave: #c9bfae;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--preto);
+    color: var(--branco);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--vermelho); color: #fff; }
+
+  /* ============ FUNDO ANIMADO — camadas ============ */
+  .bg-base {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(1100px 700px at 85% -10%, rgba(255, 190, 60, .10), transparent 60%),
+      radial-gradient(900px 650px at 8% 110%, rgba(142, 27, 31, .38), transparent 62%),
+      radial-gradient(750px 520px at 50% 45%, rgba(216, 30, 53, .09), transparent 65%),
+      linear-gradient(180deg, #070505 0%, #0c0607 55%, #080405 100%);
+  }
+
+  /* Orbes de luz flutuantes */
+  .orb {
+    position: fixed; z-index: 0; border-radius: 50%;
+    filter: blur(75px); opacity: .55; pointer-events: none;
+  }
+  .orb-1 {
+    width: 480px; height: 480px; top: -140px; left: -120px;
+    background: radial-gradient(circle, rgba(142,27,31,.85), transparent 70%);
+    animation: flutuar1 22s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 400px; height: 400px; top: 18%; right: -160px;
+    background: radial-gradient(circle, rgba(245,197,66,.5), transparent 70%);
+    animation: flutuar2 26s ease-in-out infinite alternate;
+  }
+  .orb-3 {
+    width: 460px; height: 460px; bottom: -180px; left: 32%;
+    background: radial-gradient(circle, rgba(216,30,53,.55), transparent 70%);
+    animation: flutuar3 24s ease-in-out infinite alternate;
+  }
+  @keyframes flutuar1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(90px, 70px) scale(1.18); }
+    100% { transform: translate(-50px, 130px) scale(.92); }
+  }
+  @keyframes flutuar2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-110px, 90px) scale(.9); }
+    100% { transform: translate(-40px, -70px) scale(1.15); }
+  }
+  @keyframes flutuar3 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(80px, -90px) scale(1.12); }
+    100% { transform: translate(-90px, -40px) scale(.94); }
+  }
+
+  /* Partículas de brasas subindo (canvas) */
+  #brasas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+  /* Vinheta nas bordas */
+  .vinheta {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    box-shadow: inset 0 0 200px rgba(0,0,0,.88);
+    background: radial-gradient(120% 100% at 50% 50%, transparent 62%, rgba(0,0,0,.5) 100%);
+  }
+
+  /* ============ ESTRUTURA ============ */
+  .app {
+    position: relative; z-index: 2;
+    max-width: 860px; margin: 0 auto;
+    padding: clamp(28px, 6vw, 56px) clamp(16px, 4vw, 32px) 48px;
+    text-align: center;
+  }
+
+  .selo {
+    display: inline-block; padding: 8px 20px; border-radius: 999px;
+    border: 1px solid rgba(245,197,66,.45);
+    color: var(--ouro); font-size: .8rem; letter-spacing: .28em;
+    text-transform: uppercase;
+    background: rgba(245,197,66,.06);
+    animation: brilhoSelo 3.5s ease-in-out infinite;
+  }
+  @keyframes brilhoSelo {
+    0%, 100% { box-shadow: 0 0 0 rgba(245,197,66,0); }
+    50%      { box-shadow: 0 0 22px rgba(245,197,66,.28); }
+  }
+
+  .titulo {
+    margin-top: 18px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(2rem, 7.5vw, 3.6rem);
+    letter-spacing: .04em; line-height: 1.15;
+    background: linear-gradient(90deg, #f5c542, #fff6dd, #ffd54a, #e6394b, #f5c542);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: brilhoTitulo 7s linear infinite;
+    text-shadow: 0 0 40px rgba(245,197,66,.15);
+  }
+  @keyframes brilhoTitulo { to { background-position: 300% 0; } }
+
+  .subtitulo {
+    margin-top: 12px; color: var(--texto-suave);
+    font-size: clamp(.95rem, 2.6vw, 1.1rem);
+    line-height: 1.6; max-width: 38em; margin-left: auto; margin-right: auto;
+  }
+
+  /* ============ CARTÃO COM BORDA GIRATÓRIA ============ */
+  .moldura {
+    position: relative; margin-top: 30px; padding: 2px;
+    border-radius: 26px; overflow: hidden;
+    box-shadow: 0 0 70px rgba(216,30,53,.22), 0 26px 60px rgba(0,0,0,.6);
+  }
+  .borda-giratoria {
+    position: absolute; inset: -150%; z-index: 0;
+    background: conic-gradient(var(--ouro), var(--vermelho) 90deg, var(--vinho) 180deg, var(--amarelo) 270deg, var(--ouro) 360deg);
+    animation: girar 7s linear infinite;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  .cartao {
+    position: relative; z-index: 1; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(165deg, rgba(24,11,11,.96), rgba(12,6,6,.98));
+    backdrop-filter: blur(6px);
+    padding: clamp(30px, 6vw, 56px) clamp(22px, 5vw, 52px);
+  }
+  .cartao::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 80% at 50% 0%, rgba(216,30,53,.13), transparent 55%);
+  }
+  /* Brilho que varre o cartão */
+  .cartao::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255,213,74,.06), rgba(255,255,255,.03), transparent);
+    transform: translateX(-160%) skewX(-12deg);
+    animation: varredura 6.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes varredura {
+    0%        { transform: translateX(-160%) skewX(-12deg); }
+    55%, 100% { transform: translateX(340%)  skewX(-12deg); }
+  }
+
+  .conteudo { position: relative; z-index: 2; transition: opacity .23s ease, transform .23s ease; }
+  .cartao.trocando .conteudo { opacity: 0; transform: translateY(14px) scale(.99); }
+
+  /* Etiquetas por categoria */
+  .etiqueta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 16px; border-radius: 999px;
+    font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  .etiqueta.neutro    { background: rgba(255,255,255,.05); color: #c9bfae; }
+  .etiqueta.biblia    { background: rgba(216,30,53,.14); color: #ff8a97; border-color: rgba(216,30,53,.5); }
+  .etiqueta.filosofia { background: rgba(245,197,66,.1);  color: var(--ouro); border-color: rgba(245,197,66,.45); }
+  .etiqueta.homens    { background: rgba(248,243,234,.07); color: #efe8dc; border-color: rgba(248,243,234,.4); }
+  .etiqueta.mulheres  { background: rgba(255,138,151,.1);  color: #ffc2cf; border-color: rgba(255,138,151,.45); }
+  .etiqueta.guerra    { background: rgba(109,15,20,.3);    color: #ff5a5a; border-color: rgba(255,90,90,.4); }
+  .etiqueta.latim     { background: rgba(255,213,74,.08);  color: #ffe9b0; border-color: rgba(255,213,74,.4); }
+
+  .aspas {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3rem, 8vw, 4.6rem); line-height: 1;
+    color: var(--ouro); opacity: .9; margin-top: 10px;
+    text-shadow: 0 0 26px rgba(245,197,66,.35);
+    animation: aspasPulso 3.4s ease-in-out infinite;
+  }
+  @keyframes aspasPulso {
+    0%, 100% { transform: translateY(0) scale(1); opacity: .8; }
+    50%      { transform: translateY(-6px) scale(1.07); opacity: 1; }
+  }
+
+  .citacao-area {
+    min-height: clamp(150px, 26vw, 220px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .citacao {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+    line-height: 1.55; color: var(--branco); font-weight: 500;
+  }
+  .citacao.latim { font-style: italic; letter-spacing: .02em; }
+  .citacao.placeholder {
+    font-size: clamp(1.05rem, 3vw, 1.35rem); font-style: italic;
+    color: #bfb4a0; animation: flutuarSuave 3.2s ease-in-out infinite;
+  }
+  @keyframes flutuarSuave {
+    0%, 100% { opacity: .7; transform: translateY(0); }
+    50%      { opacity: 1; transform: translateY(-5px); }
+  }
+
+  /* Tradução (frases em latim e grego) */
+  .traducao {
+    margin-top: 14px; font-style: italic;
+    color: #d9c9a3; font-size: clamp(1rem, 2.8vw, 1.2rem);
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .traducao::before { content: '⟶ '; color: var(--ouro); font-style: normal; }
+
+  /* Palavras que surgem uma a uma */
+  .palavra {
+    display: inline-block; opacity: 0; transform: translateY(12px);
+    animation: surgir .55s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes surgir { to { opacity: 1; transform: none; } }
+
+  .autor-area { margin-top: 18px; }
+  .autor {
+    color: var(--amarelo); font-weight: 700; letter-spacing: .06em;
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+  }
+  .fonte { margin-top: 5px; color: #a89d8a; font-size: .88rem; letter-spacing: .04em; }
+  .oculto { display: none !important; }
+
+  .btn-copiar {
+    margin-top: 18px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 1px solid rgba(255,255,255,.18);
+    color: #cfc6b8; font-size: .85rem; letter-spacing: .04em;
+    transition: all .3s ease; touch-action: manipulation;
+  }
+  .btn-copiar:hover { border-color: var(--ouro); color: var(--ouro); }
+  .btn-copiar:focus-visible { outline: 2px solid var(--amarelo); outline-offset: 3px; }
+
+  /* ============ PROGRESSO ============ */
+  .progresso { margin-top: 28px; }
+  .contador { color: #9d937f; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+  .barra {
+    height: 3px; width: min(320px, 82%); margin: 12px auto 0;
+    background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden;
+  }
+  .barra span {
+    display: block; height: 100%; width: 0%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--vinho-2), var(--vermelho), var(--ouro));
+    transition: width .5s ease;
+  }
+
+  /* ============ BOTÃO PRINCIPAL ============ */
+  .btn-frase {
+    margin-top: 26px; position: relative; overflow: hidden; cursor: pointer;
+    padding: clamp(15px, 3vw, 19px) clamp(32px, 7vw, 54px);
+    font-size: clamp(1rem, 2.8vw, 1.15rem); font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: #fff;
+    background: linear-gradient(135deg, var(--vinho) 0%, var(--vermelho) 55%, #b01226 100%);
+    border: 1px solid rgba(245,197,66,.55); border-radius: 999px;
+    box-shadow: 0 10px 34px rgba(216,30,53,.35), inset 0 1px 0 rgba(255,255,255,.18);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: pulsar 2.8s ease-in-out infinite;
+    touch-action: manipulation;
+    -webkit-user-select: none; user-select: none;
+  }
+  .btn-frase:hover { transform: translateY(-3px) scale(1.02); }
+  .btn-frase:active { transform: scale(.96); }
+  .btn-frase:focus-visible { outline: 2px solid var(--amarelo); outline-offset: 4px; }
+  @keyframes pulsar {
+    0%, 100% { box-shadow: 0 10px 34px rgba(216,30,53,.35), inset 0 1px 0 rgba(255,255,255,.18); }
+    50%      { box-shadow: 0 10px 46px rgba(216,30,53,.6), 0 0 26px rgba(245,197,66,.3), inset 0 1px 0 rgba(255,255,255,.18); }
+  }
+  /* Brilho que cruza o botão */
+  .btn-frase::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.25), transparent);
+    transform: translateX(-160%) skewX(-15deg);
+    transition: transform .6s ease;
+  }
+  .btn-frase:hover::after { transform: translateX(340%) skewX(-15deg); }
+
+  /* Onda do clique */
+  .onda {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.35); transform: scale(0);
+    animation: onda .6s ease-out forwards; pointer-events: none;
+  }
+  @keyframes onda { to { transform: scale(4); opacity: 0; } }
+
+  .rodape { margin-top: 44px; color: #7d7466; font-size: .82rem; letter-spacing: .12em; }
+
+  /* ============ ACESSIBILIDADE: movimento reduzido ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .palavra { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Fundo animado -->
+  <div class="bg-base" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="vinheta" aria-hidden="true"></div>
+
+  <main class="app">
+    <span class="selo">✦ Sabedoria Eterna ✦</span>
+    <h1 class="titulo">Frases Poderosas</h1>
+    <p class="subtitulo">Uma frase aleatória a cada clique — 200 pensamentos de grandes homens e mulheres que marcaram a humanidade, sabedoria da Bíblia, filosofia, coragem nas guerras e o eterno do latim.</p>
+
+    <div class="moldura">
+      <div class="borda-giratoria" aria-hidden="true"></div>
+      <article class="cartao" id="cartao">
+        <div class="conteudo">
+          <span id="etiqueta" class="etiqueta neutro">Comece aqui</span>
+          <div class="aspas" aria-hidden="true">“</div>
+          <div class="citacao-area" aria-live="polite">
+            <p id="citacao" class="citacao placeholder">Clique no botão abaixo e receba uma frase aleatória para refletir.</p>
+          </div>
+          <p id="traducao" class="traducao oculto"></p>
+          <div id="autor-area" class="autor-area oculto">
+            <p id="autor" class="autor"></p>
+            <p id="fonte" class="fonte"></p>
+          </div>
+          <button type="button" id="btn-copiar" class="btn-copiar oculto">Copiar frase</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="progresso">
+      <p id="contador" class="contador">200 frases esperando por você</p>
+      <div class="barra"><span id="preenchimento"></span></div>
+    </div>
+
+    <button type="button" id="btn-frase" class="btn-frase">✦ Revelar Frase</button>
+
+    <footer class="rodape">
+      <p>✦ Reflita. Aplique. Transforme. ✦</p>
+    </footer>
+  </main>
+
+<script>
+  /* ==================== 200 FRASES PODEROSAS ==================== */
+  /* 30 Bíblia + 30 Filósofos + 45 Grandes Homens + 45 Grandes Mulheres + 25 Guerra + 25 Latim */
+  const frases = [
+    /* ---------- BÍBLIA (30) ---------- */
+    { texto: 'Tudo posso naquele que me fortalece.', autor: 'Bíblia Sagrada', fonte: 'Filipenses 4:13', tipo: 'biblia' },
+    { texto: 'O Senhor é o meu pastor; nada me faltará.', autor: 'Bíblia Sagrada', fonte: 'Salmos 23:1', tipo: 'biblia' },
+    { texto: 'Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.', autor: 'Bíblia Sagrada', fonte: 'Provérbios 3:5', tipo: 'biblia' },
+    { texto: 'Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.', autor: 'Bíblia Sagrada', fonte: 'Josué 1:9', tipo: 'biblia' },
+    { texto: 'Não vos conformeis com este mundo, mas transformai-vos pela renovação da vossa mente.', autor: 'Bíblia Sagrada', fonte: 'Romanos 12:2', tipo: 'biblia' },
+    { texto: 'Sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.', autor: 'Bíblia Sagrada', fonte: 'Romanos 8:28', tipo: 'biblia' },
+    { texto: 'Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus: eu te fortaleço, eu te ajudo.', autor: 'Bíblia Sagrada', fonte: 'Isaías 41:10', tipo: 'biblia' },
+    { texto: 'Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.', autor: 'Bíblia Sagrada', fonte: 'Salmos 46:1', tipo: 'biblia' },
+    { texto: 'Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.', autor: 'Bíblia Sagrada', fonte: 'Mateus 11:28', tipo: 'biblia' },
+    { texto: 'Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus.', autor: 'Bíblia Sagrada', fonte: 'Filipenses 4:6', tipo: 'biblia' },
+    { texto: 'O Senhor é a minha luz e a minha salvação; a quem temerei?', autor: 'Bíblia Sagrada', fonte: 'Salmos 27:1', tipo: 'biblia' },
+    { texto: 'Porque eu bem sei os pensamentos que tenho a vosso respeito: pensamentos de paz e não de mal, para vos dar o fim que esperais.', autor: 'Bíblia Sagrada', fonte: 'Jeremias 29:11', tipo: 'biblia' },
+    { texto: 'O amor é sofredor, é benigno; o amor não é invejoso, não se porta com indecência, não se irrita, não guarda ressentimento.', autor: 'Bíblia Sagrada', fonte: '1 Coríntios 13:4-5', tipo: 'biblia' },
+    { texto: 'Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.', autor: 'Bíblia Sagrada', fonte: 'Salmos 118:24', tipo: 'biblia' },
+    { texto: 'Ora, a fé é o firme fundamento das coisas que se esperam e a prova das coisas que não se veem.', autor: 'Bíblia Sagrada', fonte: 'Hebreus 11:1', tipo: 'biblia' },
+    { texto: 'Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.', autor: 'Bíblia Sagrada', fonte: 'Salmos 37:5', tipo: 'biblia' },
+    { texto: 'Mas os que esperam no Senhor renovarão as suas forças e subirão com asas como águias.', autor: 'Bíblia Sagrada', fonte: 'Isaías 40:31', tipo: 'biblia' },
+    { texto: 'Buscai primeiro o Reino de Deus e a sua justiça, e todas essas coisas vos serão acrescentadas.', autor: 'Bíblia Sagrada', fonte: 'Mateus 6:33', tipo: 'biblia' },
+    { texto: 'E não nos cansemos de fazer o bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.', autor: 'Bíblia Sagrada', fonte: 'Gálatas 6:9', tipo: 'biblia' },
+    { texto: 'Confia ao Senhor as tuas obras, e teus pensamentos serão estabelecidos.', autor: 'Bíblia Sagrada', fonte: 'Provérbios 16:3', tipo: 'biblia' },
+    { texto: 'Perto está o Senhor dos que têm o coração quebrantado e salva os contritos de espírito.', autor: 'Bíblia Sagrada', fonte: 'Salmos 34:18', tipo: 'biblia' },
+    { texto: 'Porque Deus não nos deu espírito de temor, mas de fortaleza, de amor e de moderação.', autor: 'Bíblia Sagrada', fonte: '2 Timóteo 1:7', tipo: 'biblia' },
+    { texto: 'Sede uns para com os outros benignos, perdoando-vos uns aos outros, como também Deus vos perdoou.', autor: 'Bíblia Sagrada', fonte: 'Efésios 4:32', tipo: 'biblia' },
+    { texto: 'A morte e a vida estão no poder da língua; quem a domina come do seu fruto.', autor: 'Bíblia Sagrada', fonte: 'Provérbios 18:21', tipo: 'biblia' },
+    { texto: 'Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.', autor: 'Bíblia Sagrada', fonte: 'Salmos 119:105', tipo: 'biblia' },
+    { texto: 'Bem-aventurado o homem que suporta a provação, porque receberá a coroa da vida.', autor: 'Bíblia Sagrada', fonte: 'Tiago 1:12', tipo: 'biblia' },
+    { texto: 'Conhecereis a verdade, e a verdade vos libertará.', autor: 'Bíblia Sagrada', fonte: 'João 8:32', tipo: 'biblia' },
+    { texto: 'Se Deus é por nós, quem será contra nós?', autor: 'Bíblia Sagrada', fonte: 'Romanos 8:31', tipo: 'biblia' },
+    { texto: 'Que é o que o Senhor pede de ti, senão que pratiques a justiça, ames a misericórdia e andes humildemente com o teu Deus?', autor: 'Bíblia Sagrada', fonte: 'Miqueias 6:8', tipo: 'biblia' },
+    { texto: 'Tudo tem o seu tempo determinado, e há tempo para todo o propósito debaixo do céu.', autor: 'Bíblia Sagrada', fonte: 'Eclesiastes 3:1', tipo: 'biblia' },
+    /* ---------- FILÓSOFOS (30) ---------- */
+    { texto: 'A vida não examinada não vale a pena ser vivida.', autor: 'Sócrates', fonte: 'Apologia de Sócrates', tipo: 'filosofia' },
+    { texto: 'Só sei que nada sei.', autor: 'Sócrates', fonte: '', tipo: 'filosofia' },
+    { texto: 'O espanto é o início de toda filosofia.', autor: 'Platão', fonte: 'Teeteto', tipo: 'filosofia' },
+    { texto: 'A felicidade depende de nós mesmos.', autor: 'Aristóteles', fonte: '', tipo: 'filosofia' },
+    { texto: 'Não é porque as coisas são difíceis que não ousamos; é porque não ousamos que elas se tornam difíceis.', autor: 'Sêneca', fonte: 'Cartas a Lucílio', tipo: 'filosofia' },
+    { texto: 'Se um homem não sabe a que porto se dirige, nenhum vento lhe é favorável.', autor: 'Sêneca', fonte: 'Cartas a Lucílio', tipo: 'filosofia' },
+    { texto: 'Não recebemos uma vida curta, mas a desperdiçamos.', autor: 'Sêneca', fonte: 'Sobre a Brevidade da Vida', tipo: 'filosofia' },
+    { texto: 'Não são as coisas em si que perturbam as pessoas, mas as opiniões que elas têm sobre as coisas.', autor: 'Epicteto', fonte: 'Manual de Epicteto', tipo: 'filosofia' },
+    { texto: 'Você tem poder sobre a sua mente, não sobre os acontecimentos externos. Perceba isso, e encontrará força.', autor: 'Marco Aurélio', fonte: 'Meditações', tipo: 'filosofia' },
+    { texto: 'A felicidade da sua vida depende da qualidade dos seus pensamentos.', autor: 'Marco Aurélio', fonte: 'Meditações', tipo: 'filosofia' },
+    { texto: 'Não importa o quão lentamente você anda, contanto que não pare.', autor: 'Confúcio', fonte: '', tipo: 'filosofia' },
+    { texto: 'O homem que comete um erro e não o corrige, comete na verdade dois erros.', autor: 'Confúcio', fonte: 'Analectos', tipo: 'filosofia' },
+    { texto: 'Uma viagem de mil léguas começa com um único passo.', autor: 'Lao Tsé', fonte: 'Tao Te Ching', tipo: 'filosofia' },
+    { texto: 'Quem conhece os outros é sábio; quem conhece a si mesmo é iluminado.', autor: 'Lao Tsé', fonte: 'Tao Te Ching', tipo: 'filosofia' },
+    { texto: 'Penso, logo existo.', autor: 'René Descartes', fonte: 'Discurso do Método', tipo: 'filosofia' },
+    { texto: 'Não chorar, não rir, mas compreender.', autor: 'Baruch Spinoza', fonte: '', tipo: 'filosofia' },
+    { texto: 'O céu estrelado sobre mim e a lei moral dentro de mim.', autor: 'Immanuel Kant', fonte: 'Crítica da Razão Prática', tipo: 'filosofia' },
+    { texto: 'O que não me mata me torna mais forte.', autor: 'Friedrich Nietzsche', fonte: 'Crepúsculo dos Ídolos', tipo: 'filosofia' },
+    { texto: 'Quem tem um porquê para viver, suporta quase qualquer como.', autor: 'Friedrich Nietzsche', fonte: 'Crepúsculo dos Ídolos', tipo: 'filosofia' },
+    { texto: 'A vida só pode ser compreendida olhando para trás; mas deve ser vivida olhando para a frente.', autor: 'Søren Kierkegaard', fonte: '', tipo: 'filosofia' },
+    { texto: 'No meio do inverno, descobri dentro de mim um verão invencível.', autor: 'Albert Camus', fonte: 'Retorno a Tipasa', tipo: 'filosofia' },
+    { texto: 'A verdadeira generosidade para com o futuro consiste em dar tudo ao presente.', autor: 'Albert Camus', fonte: 'O Homem Revoltado', tipo: 'filosofia' },
+    { texto: 'Tudo pode ser tirado de um homem, exceto uma coisa: a última das liberdades humanas — a escolha da própria atitude diante das circunstâncias.', autor: 'Viktor Frankl', fonte: 'Em Busca de Sentido', tipo: 'filosofia' },
+    { texto: 'Quando já não somos capazes de mudar uma situação, somos desafiados a mudar a nós mesmos.', autor: 'Viktor Frankl', fonte: 'Em Busca de Sentido', tipo: 'filosofia' },
+    { texto: 'A morte não é nada para nós: quando existimos, ela não está presente; quando ela está presente, já não existimos.', autor: 'Epicuro', fonte: 'Carta a Meneceu', tipo: 'filosofia' },
+    { texto: 'O coração tem razões que a própria razão desconhece.', autor: 'Blaise Pascal', fonte: 'Pensées', tipo: 'filosofia' },
+    { texto: 'A riqueza é como a água do mar: quanto mais se bebe, mais sede se tem.', autor: 'Arthur Schopenhauer', fonte: 'Aforismos sobre a Sabedoria de Vida', tipo: 'filosofia' },
+    { texto: 'A dúvida não é uma condição agradável, mas a certeza é absurda.', autor: 'Voltaire', fonte: '', tipo: 'filosofia' },
+    { texto: 'Ninguém se banha duas vezes no mesmo rio, pois novas águas correm sempre.', autor: 'Heráclito', fonte: 'Fragmentos', tipo: 'filosofia' },
+    { texto: 'Até tornarmos consciente o inconsciente, ele dirigirá a nossa vida — e nós chamaremos isso de destino.', autor: 'Carl Gustav Jung', fonte: '', tipo: 'filosofia' },
+
+    /* ---------- GRANDES HOMENS DA HUMANIDADE (45) ---------- */
+    { texto: 'Parece sempre impossível até que seja feito.', autor: 'Nelson Mandela', fonte: '', tipo: 'homens' },
+    { texto: 'Seja a mudança que você quer ver no mundo.', autor: 'Mahatma Gandhi', fonte: '', tipo: 'homens' },
+    { texto: 'A imaginação é mais importante que o conhecimento.', autor: 'Albert Einstein', fonte: 'Entrevista, 1929', tipo: 'homens' },
+    { texto: 'A vida é como andar de bicicleta: para manter o equilíbrio, é preciso estar em movimento.', autor: 'Albert Einstein', fonte: 'Carta ao filho Eduard, 1930', tipo: 'homens' },
+    { texto: 'A escuridão não pode expulsar a escuridão; somente a luz pode fazer isso.', autor: 'Martin Luther King Jr.', fonte: 'Força para Amar, 1963', tipo: 'homens' },
+    { texto: 'A injustiça em qualquer lugar é uma ameaça à justiça em todo lugar.', autor: 'Martin Luther King Jr.', fonte: 'Carta da Prisão de Birmingham, 1963', tipo: 'homens' },
+    { texto: 'Se vi mais longe, foi por estar de pé sobre os ombros de gigantes.', autor: 'Isaac Newton', fonte: 'Carta a Robert Hooke, 1675', tipo: 'homens' },
+    { texto: 'Uma casa dividida contra si mesma não pode subsistir.', autor: 'Abraham Lincoln', fonte: 'Discurso Casa Dividida, 1858', tipo: 'homens' },
+    { texto: 'O aprender nunca esgota a mente.', autor: 'Leonardo da Vinci', fonte: 'Cadernos de anotações', tipo: 'homens' },
+    { texto: 'Ser segundo é ser o primeiro dos últimos.', autor: 'Ayrton Senna', fonte: '', tipo: 'homens' },
+    { texto: 'A educação é a arma mais poderosa que você pode usar para mudar o mundo.', autor: 'Nelson Mandela', fonte: 'Discurso, 1990', tipo: 'homens' },
+    { texto: 'A vida é uma tragédia quando vista de perto, mas uma comédia quando vista de longe.', autor: 'Charles Chaplin', fonte: 'Minha Biografia, 1964', tipo: 'homens' },
+    { texto: 'A coragem é a resistência ao medo, o domínio do medo, e não a ausência dele.', autor: 'Mark Twain', fonte: '', tipo: 'homens' },
+    { texto: 'Olhe para as estrelas e não para os seus pés.', autor: 'Stephen Hawking', fonte: '', tipo: 'homens' },
+    { texto: 'Aqueles que abrem mão de liberdade essencial para comprar um pouco de segurança temporária não merecem nem liberdade nem segurança.', autor: 'Benjamin Franklin', fonte: 'Assembleia da Pensilvânia, 1755', tipo: 'homens' },
+    { texto: 'Seu tempo é limitado, então não o desperdice vivendo a vida de outra pessoa.', autor: 'Steve Jobs', fonte: 'Discurso em Stanford, 2005', tipo: 'homens' },
+    { texto: 'Fique faminto, continue tolo.', autor: 'Steve Jobs', fonte: 'Discurso em Stanford, 2005', tipo: 'homens' },
+    { texto: 'Se você acha que consegue, você tem razão. Se acha que não consegue, você também tem razão.', autor: 'Henry Ford', fonte: '', tipo: 'homens' },
+    { texto: 'Genialidade é um por cento de inspiração e noventa e nove por cento de transpiração.', autor: 'Thomas Edison', fonte: '', tipo: 'homens' },
+    { texto: 'Eu não falhei. Apenas encontrei dez mil maneiras que não funcionam.', autor: 'Thomas Edison', fonte: '', tipo: 'homens' },
+    { texto: 'Eu aprendi que a coragem não é a ausência de medo, mas o triunfo sobre ele.', autor: 'Nelson Mandela', fonte: 'Uma Longa Caminhada até a Liberdade', tipo: 'homens' },
+    { texto: 'A força não vem da capacidade física. Vem de uma vontade indomável.', autor: 'Mahatma Gandhi', fonte: '', tipo: 'homens' },
+    { texto: 'Nunca, nunca, nunca desista.', autor: 'Winston Churchill', fonte: 'Discurso em Harrow, 1941', tipo: 'homens' },
+    { texto: 'Faça o que você pode, com o que você tem, onde você está.', autor: 'Theodore Roosevelt', fonte: '', tipo: 'homens' },
+    { texto: 'O sucesso é medido não pela posição que se alcançou, mas pelos obstáculos que se superou.', autor: 'Booker T. Washington', fonte: '', tipo: 'homens' },
+    { texto: 'Aquele que não tem imaginação não tem asas.', autor: 'Muhammad Ali', fonte: '', tipo: 'homens' },
+    { texto: 'Não conte os dias. Faça os dias contarem.', autor: 'Muhammad Ali', fonte: '', tipo: 'homens' },
+    { texto: 'Esvazie a sua mente, seja sem forma, como a água. Coloque a água num copo, ela vira o copo; numa garrafa, ela vira a garrafa. Seja água, meu amigo.', autor: 'Bruce Lee', fonte: 'Entrevista, 1971', tipo: 'homens' },
+    { texto: 'Eu não temo o homem que praticou dez mil chutes uma vez, mas o que praticou um chute dez mil vezes.', autor: 'Bruce Lee', fonte: '', tipo: 'homens' },
+    { texto: 'Se você pode sonhar, você pode fazer.', autor: 'Walt Disney', fonte: '', tipo: 'homens' },
+    { texto: 'Eu falhei milhares de vezes na vida — e foi por isso que eu tenho sucesso.', autor: 'Michael Jordan', fonte: '', tipo: 'homens' },
+    { texto: 'O sucesso não é acidental: é trabalho duro, persistência, aprendizado, estudo, sacrifício e, acima de tudo, amor pelo que você está fazendo.', autor: 'Pelé', fonte: '', tipo: 'homens' },
+    { texto: 'Um homem que se atreve a desperdiçar uma hora do seu tempo não descobriu ainda o valor da vida.', autor: 'Charles Darwin', fonte: '', tipo: 'homens' },
+    { texto: 'Não se pode ensinar nada a um homem; pode-se apenas ajudá-lo a encontrar por si mesmo.', autor: 'Galileu Galilei', fonte: '', tipo: 'homens' },
+    { texto: 'A sorte favorece apenas a mente preparada.', autor: 'Louis Pasteur', fonte: 'Discurso, 1854', tipo: 'homens' },
+    { texto: 'O que seria a vida se não tivéssemos coragem de tentar alguma coisa?', autor: 'Vincent van Gogh', fonte: 'Carta ao irmão Theo, 1883', tipo: 'homens' },
+    { texto: 'A inspiração existe, mas precisa encontrar você trabalhando.', autor: 'Pablo Picasso', fonte: '', tipo: 'homens' },
+    { texto: 'A diligência é a mãe da boa sorte.', autor: 'Miguel de Cervantes', fonte: 'Dom Quixote', tipo: 'homens' },
+    { texto: 'O futuro tem vários nomes: para os fracos, é o inalcançável; para os medrosos, o desconhecido; para os valentes, o ideal.', autor: 'Victor Hugo', fonte: '', tipo: 'homens' },
+    { texto: 'Ser ou não ser, essa é a questão.', autor: 'William Shakespeare', fonte: 'Hamlet', tipo: 'homens' },
+    { texto: 'Somos feitos da mesma matéria dos sonhos.', autor: 'William Shakespeare', fonte: 'A Tempestade', tipo: 'homens' },
+    { texto: 'Com o medo você tem duas opções: ou você vence o medo, ou o medo vence você.', autor: 'Ayrton Senna', fonte: '', tipo: 'homens' },
+    { texto: 'Navegar é preciso; viver não é preciso.', autor: 'Fernando Pessoa', fonte: 'Ode Marítima', tipo: 'homens' },
+    { texto: 'Embora ninguém possa voltar atrás e fazer um novo começo, qualquer um pode começar agora e fazer um novo fim.', autor: 'Chico Xavier', fonte: '', tipo: 'homens' },
+    { texto: 'Somos uma forma de o cosmos se conhecer a si mesmo.', autor: 'Carl Sagan', fonte: 'Cosmos, 1980', tipo: 'homens' },
+
+    /* ---------- GRANDES MULHERES DA HUMANIDADE (45) ---------- */
+    { texto: 'Nada na vida deve ser temido; tudo deve ser compreendido. Agora é a hora de compreender mais, para temer menos.', autor: 'Marie Curie', fonte: '', tipo: 'mulheres' },
+    { texto: 'Uma criança, um professor, um livro e uma caneta podem mudar o mundo.', autor: 'Malala Yousafzai', fonte: 'Discurso na ONU, 2013', tipo: 'mulheres' },
+    { texto: 'Quando todo o mundo está em silêncio, até uma única voz se torna poderosa.', autor: 'Malala Yousafzai', fonte: 'Eu Sou Malala, 2013', tipo: 'mulheres' },
+    { texto: 'Apesar de tudo, ainda acredito na bondade das pessoas.', autor: 'Anne Frank', fonte: 'Diário, 1942-1944', tipo: 'mulheres' },
+    { texto: 'Ninguém jamais se tornou pobre por dar.', autor: 'Anne Frank', fonte: 'Diário, 1942-1944', tipo: 'mulheres' },
+    { texto: 'As pessoas esquecerão o que você disse e o que você fez, mas jamais esquecerão como você as fez sentir.', autor: 'Maya Angelou', fonte: '', tipo: 'mulheres' },
+    { texto: 'Ninguém pode fazê-lo sentir-se inferior sem o seu consentimento.', autor: 'Eleanor Roosevelt', fonte: '', tipo: 'mulheres' },
+    { texto: 'Você nunca deve ter medo do que está fazendo quando está certo.', autor: 'Rosa Parks', fonte: '', tipo: 'mulheres' },
+    { texto: 'Não se nasce mulher: torna-se mulher.', autor: 'Simone de Beauvoir', fonte: 'O Segundo Sexo, 1949', tipo: 'mulheres' },
+    { texto: 'A coragem é o preço que a vida cobra para conceder paz.', autor: 'Amelia Earhart', fonte: 'Poema Coragem, 1927', tipo: 'mulheres' },
+    { texto: 'Pés, para que os quero, se tenho asas para voar?', autor: 'Frida Kahlo', fonte: 'Diário, 1953', tipo: 'mulheres' },
+    { texto: 'Feliz aquele que transfere o que sabe e aprende o que ensina.', autor: 'Cora Coralina', fonte: '', tipo: 'mulheres' },
+    { texto: 'A moda passa; o estilo permanece.', autor: 'Coco Chanel', fonte: '', tipo: 'mulheres' },
+    { texto: 'Uma mulher precisa de dinheiro e de um quarto só seu, se quiser escrever ficção.', autor: 'Virginia Woolf', fonte: 'Um Teto Todo Seu, 1929', tipo: 'mulheres' },
+    { texto: 'Sozinhos não podemos fazer grandes coisas; só podemos fazer pequenas coisas com grande amor.', autor: 'Madre Teresa de Calcutá', fonte: '', tipo: 'mulheres' },
+    { texto: 'Nunca corri meu trem para fora dos trilhos e nunca perdi um passageiro.', autor: 'Harriet Tubman', fonte: '', tipo: 'mulheres' },
+    { texto: 'No fim, aguentamos muito mais do que imaginamos que podemos aguentar.', autor: 'Frida Kahlo', fonte: '', tipo: 'mulheres' },
+    { texto: 'Pode me pisotear na poeira, mas, como a poeira, eu me levantarei.', autor: 'Maya Angelou', fonte: 'Poema Ainda Assim Eu Me Levanto, 1978', tipo: 'mulheres' },
+    { texto: 'Coragem é a mais importante de todas as virtudes, porque sem coragem não se pratica nenhuma outra com consistência.', autor: 'Maya Angelou', fonte: '', tipo: 'mulheres' },
+    { texto: 'A vida é ou uma aventura ousada ou nada.', autor: 'Helen Keller', fonte: 'A Porta Aberta, 1957', tipo: 'mulheres' },
+    { texto: 'Sozinhos podemos fazer tão pouco; juntos podemos fazer tanto.', autor: 'Helen Keller', fonte: '', tipo: 'mulheres' },
+    { texto: 'Faça o melhor que você pode até saber mais. Quando souber mais, faça melhor.', autor: 'Oprah Winfrey', fonte: '', tipo: 'mulheres' },
+    { texto: 'Mude a sua vida hoje. Não aposte no futuro: aja agora, sem demora.', autor: 'Simone de Beauvoir', fonte: '', tipo: 'mulheres' },
+    { texto: 'Lute pelas coisas que importam para você, mas faça de um jeito que leve outras pessoas a lutar junto.', autor: 'Ruth Bader Ginsburg', fonte: '', tipo: 'mulheres' },
+    { texto: 'Mulheres pertencem a todos os lugares onde decisões são tomadas.', autor: 'Ruth Bader Ginsburg', fonte: '', tipo: 'mulheres' },
+    { texto: 'Uma campeã é definida não pelas vitórias, mas por como ela se levanta quando cai.', autor: 'Serena Williams', fonte: '', tipo: 'mulheres' },
+    { texto: 'Existem dois tipos de pessoas: as que fazem o trabalho e as que levam o crédito. Escolha o primeiro grupo — lá há muito menos competição.', autor: 'Indira Gandhi', fonte: '', tipo: 'mulheres' },
+    { texto: 'Devemos ter perseverança e, acima de tudo, confiança em nós mesmas. Devemos acreditar que somos dotadas para alguma coisa.', autor: 'Marie Curie', fonte: '', tipo: 'mulheres' },
+    { texto: 'A máquina não tem pretensão de originar nada: pode fazer tudo o que soubermos ordenar que ela execute.', autor: 'Ada Lovelace', fonte: 'Notas, 1843', tipo: 'mulheres' },
+    { texto: 'A frase mais perigosa do mundo é: "sempre foi feito assim".', autor: 'Grace Hopper', fonte: '', tipo: 'mulheres' },
+    { texto: 'Não são nossas habilidades que mostram o que realmente somos, mas as nossas escolhas.', autor: 'J.K. Rowling', fonte: 'Harry Potter e a Câmara Secreta', tipo: 'mulheres' },
+    { texto: 'Faça o que o seu coração diz ser o certo, porque você será criticada de qualquer forma.', autor: 'Princesa Diana', fonte: '', tipo: 'mulheres' },
+    { texto: 'A esperança é aquela coisa com penas que se aninha na alma e canta a melodia sem as palavras e nunca para de todo.', autor: 'Emily Dickinson', fonte: 'Poema, 1861', tipo: 'mulheres' },
+    { texto: 'Não sou uma ave e nenhuma rede me prende: sou um ser humano livre com uma vontade independente.', autor: 'Charlotte Brontë', fonte: 'Jane Eyre, 1847', tipo: 'mulheres' },
+    { texto: 'Não tenho medo das tempestades, pois estou aprendendo a manejar o meu barco.', autor: 'Louisa May Alcott', fonte: 'Mulherzinhas, 1868', tipo: 'mulheres' },
+    { texto: 'Olhem os meus braços! Eu tenho lavado, colhido e plantado — e não sou uma mulher?', autor: 'Sojourner Truth', fonte: 'Discurso, 1851', tipo: 'mulheres' },
+    { texto: 'Não sei se a vida é curta ou longa demais para nós, mas sei que nada do que vivemos tem sentido se não tocarmos o coração das pessoas.', autor: 'Cora Coralina', fonte: '', tipo: 'mulheres' },
+    { texto: 'Liberdade é pouco. O que eu desejo ainda não tem nome.', autor: 'Clarice Lispector', fonte: 'Uma Aprendizagem ou O Livro dos Prazeres, 1960', tipo: 'mulheres' },
+    { texto: 'Confie em si mesmo: crie o tipo de pessoa com quem você ficaria feliz de viver a vida inteira.', autor: 'Golda Meir', fonte: '', tipo: 'mulheres' },
+    { texto: 'O que você faz faz a diferença — e você precisa decidir que tipo de diferença quer fazer.', autor: 'Jane Goodall', fonte: '', tipo: 'mulheres' },
+    { texto: 'Você é a sua melhor coisa.', autor: 'Toni Morrison', fonte: 'Amada, 1987', tipo: 'mulheres' },
+    { texto: 'Se há um livro que você quer ler e que ainda não foi escrito, você deve escrevê-lo.', autor: 'Toni Morrison', fonte: '', tipo: 'mulheres' },
+    { texto: 'A maneira mais comum de as pessoas desistirem do seu poder é achando que não têm poder nenhum.', autor: 'Alice Walker', fonte: '', tipo: 'mulheres' },
+    { texto: 'A aventura é valiosa por si mesma.', autor: 'Amelia Earhart', fonte: '', tipo: 'mulheres' },
+    { texto: 'O fracasso é impossível.', autor: 'Susan B. Anthony', fonte: 'Discurso de despedida, 1906', tipo: 'mulheres' },
+
+    /* ---------- GUERRA (25) ---------- */
+    { texto: 'A suprema arte da guerra é subjugar o inimigo sem lutar.', autor: 'Sun Tzu', fonte: 'A Arte da Guerra', tipo: 'guerra' },
+    { texto: 'Se você conhece o inimigo e se conhece a si mesmo, não precisa temer o resultado de cem batalhas.', autor: 'Sun Tzu', fonte: 'A Arte da Guerra', tipo: 'guerra' },
+    { texto: 'A guerra é a continuação da política por outros meios.', autor: 'Carl von Clausewitz', fonte: 'Da Guerra, 1832', tipo: 'guerra' },
+    { texto: 'Nunca na história tantos deveram tanto a tão poucos.', autor: 'Winston Churchill', fonte: 'Câmara dos Comuns, 1940', tipo: 'guerra' },
+    { texto: 'Não tenho nada a oferecer senão sangue, esforço, lágrimas e suor.', autor: 'Winston Churchill', fonte: 'Primeiro discurso como primeiro-ministro, 1940', tipo: 'guerra' },
+    { texto: 'Impossível é uma palavra encontrada apenas no dicionário dos tolos.', autor: 'Napoleão Bonaparte', fonte: '', tipo: 'guerra' },
+    { texto: 'O objetivo da guerra não é morrer pela sua pátria, mas fazer o outro pobre diabo morrer pela dele.', autor: 'George S. Patton', fonte: '', tipo: 'guerra' },
+    { texto: 'Nenhum plano de batalha sobrevive ao primeiro contato com o inimigo.', autor: 'Helmuth von Moltke', fonte: '', tipo: 'guerra' },
+    { texto: 'Só os mortos viram o fim da guerra.', autor: 'George Santayana', fonte: 'Solilóquios na Inglaterra, 1922', tipo: 'guerra' },
+    { texto: 'Eu sei que tenho o corpo de uma mulher frágil, mas tenho o coração e o estômago de um rei — e de um rei da Inglaterra.', autor: 'Rainha Elizabeth I', fonte: 'Discurso de Tilbury, 1588', tipo: 'guerra' },
+    { texto: 'Molon labe.', traducao: 'Venha buscá-las.', autor: 'Leônidas I de Esparta', fonte: 'Termópilas, 480 a.C.', tipo: 'guerra' },
+    { texto: 'Pense levemente de si mesmo e profundamente sobre o mundo.', autor: 'Miyamoto Musashi', fonte: 'Dokkodo', tipo: 'guerra' },
+    { texto: 'O mundo quebra a todos e, depois, muitos ficam mais fortes nos lugares quebrados.', autor: 'Ernest Hemingway', fonte: 'Adeus às Armas, 1929', tipo: 'guerra' },
+    { texto: 'Não há nada impossível para aquele que tenta.', autor: 'Alexandre, o Grande', fonte: '', tipo: 'guerra' },
+    { texto: 'A arte de vencer é aprendida nas derrotas.', autor: 'Simón Bolívar', fonte: '', tipo: 'guerra' },
+    { texto: 'A disciplina é a alma dos exércitos: torna pequenos números formidáveis e dá força aos fracos.', autor: 'George Washington', fonte: 'Ordens Gerais, 1759', tipo: 'guerra' },
+    { texto: 'O forte faz o que pode, e o fraco sofre o que deve.', autor: 'Tucídides', fonte: 'História da Guerra do Peloponeso', tipo: 'guerra' },
+    { texto: 'Eles fizeram um deserto e chamaram de paz.', autor: 'Tácito', fonte: 'Agrícola', tipo: 'guerra' },
+    { texto: 'A humanidade deve pôr fim à guerra antes que a guerra ponha fim à humanidade.', autor: 'John F. Kennedy', fonte: 'Discurso na ONU, 1961', tipo: 'guerra' },
+    { texto: 'Não sei com que armas a Terceira Guerra Mundial será lutada, mas a Quarta será lutada com paus e pedras.', autor: 'Albert Einstein', fonte: '', tipo: 'guerra' },
+    { texto: 'O único modo de ganhar uma guerra é impedir que ela comece.', autor: 'Dwight D. Eisenhower', fonte: '', tipo: 'guerra' },
+    { texto: 'Todas as guerras se baseiam na decepção.', autor: 'Sun Tzu', fonte: 'A Arte da Guerra', tipo: 'guerra' },
+    { texto: 'Do sublime ao ridículo há apenas um passo.', autor: 'Napoleão Bonaparte', fonte: '', tipo: 'guerra' },
+    { texto: 'A guerra é uma coisa muito séria para ser confiada aos militares.', autor: 'Georges Clemenceau', fonte: '', tipo: 'guerra' },
+    { texto: 'Nada, exceto uma batalha perdida, pode ser tão melancólico quanto uma batalha vencida.', autor: 'Duque de Wellington', fonte: '', tipo: 'guerra' },
+
+    /* ---------- LATIM COM TRADUÇÃO (25) ---------- */
+    { texto: 'Carpe diem.', traducao: 'Colhe o dia; confia o mínimo possível no amanhã.', autor: 'Horácio', fonte: 'Odes, I, 11', tipo: 'latim' },
+    { texto: 'Veni, vidi, vici.', traducao: 'Vim, vi, venci.', autor: 'Júlio César', fonte: '47 a.C.', tipo: 'latim' },
+    { texto: 'Alea iacta est.', traducao: 'O dado foi lançado.', autor: 'Júlio César', fonte: 'Ao cruzar o Rubicão, 49 a.C.', tipo: 'latim' },
+    { texto: 'Memento mori.', traducao: 'Lembra-te de que hás de morrer.', autor: 'Tradição romana', fonte: '', tipo: 'latim' },
+    { texto: 'Per aspera ad astra.', traducao: 'Por caminhos ásperos, até as estrelas.', autor: 'Provérbio latino', fonte: '', tipo: 'latim' },
+    { texto: 'Si vis pacem, para bellum.', traducao: 'Se queres a paz, prepara a guerra.', autor: 'Vegecio', fonte: 'De Re Militari', tipo: 'latim' },
+    { texto: 'Audentes fortuna iuvat.', traducao: 'A sorte ajuda os audazes.', autor: 'Virgílio', fonte: 'Eneida, X', tipo: 'latim' },
+    { texto: 'Dum spiro, spero.', traducao: 'Enquanto respiro, espero.', autor: 'Cícero', fonte: 'Cartas a Ático', tipo: 'latim' },
+    { texto: 'Acta non verba.', traducao: 'Atos, não palavras.', autor: 'Provérbio romano', fonte: '', tipo: 'latim' },
+    { texto: 'Festina lente.', traducao: 'Apressa-te devagar.', autor: 'Otaviano Augusto', fonte: 'Segundo Suetônio', tipo: 'latim' },
+    { texto: 'Nemo dat quod non habet.', traducao: 'Ninguém dá o que não tem.', autor: 'Direito Romano', fonte: '', tipo: 'latim' },
+    { texto: 'Amor vincit omnia.', traducao: 'O amor vence todas as coisas.', autor: 'Virgílio', fonte: 'Bucólicas, X', tipo: 'latim' },
+    { texto: 'Homo homini lupus.', traducao: 'O homem é o lobo do próprio homem.', autor: 'Plauto', fonte: 'Asinária', tipo: 'latim' },
+    { texto: 'Timeo Danaos et dona ferentes.', traducao: 'Temo os gregos, mesmo quando trazem presentes.', autor: 'Virgílio', fonte: 'Eneida, II', tipo: 'latim' },
+    { texto: 'Vivere militare est.', traducao: 'Viver é lutar.', autor: 'Sêneca', fonte: 'Cartas a Lucílio', tipo: 'latim' },
+    { texto: 'Aut viam inveniam aut faciam.', traducao: 'Farei um caminho ou encontrarei um.', autor: 'Aníbal', fonte: 'Cartago', tipo: 'latim' },
+    { texto: 'Noli turbare circulos meos.', traducao: 'Não perturbe meus círculos.', autor: 'Arquimedes', fonte: 'Suas últimas palavras', tipo: 'latim' },
+    { texto: 'Mens sana in corpore sano.', traducao: 'Mente sã em corpo são.', autor: 'Juvenal', fonte: 'Sátiras, X', tipo: 'latim' },
+    { texto: 'Labor omnia vincit.', traducao: 'O trabalho vence tudo.', autor: 'Virgílio', fonte: 'Geórgicas, I', tipo: 'latim' },
+    { texto: 'Sic itur ad astra.', traducao: 'Assim se chega às estrelas.', autor: 'Virgílio', fonte: 'Eneida, IX', tipo: 'latim' },
+    { texto: 'Verba volant, scripta manent.', traducao: 'As palavras voam; o escrito permanece.', autor: 'Provérbio latino', fonte: '', tipo: 'latim' },
+    { texto: 'Errare humanum est.', traducao: 'Errar é humano.', autor: 'Sêneca', fonte: '', tipo: 'latim' },
+    { texto: 'Pecunia non olet.', traducao: 'O dinheiro não tem cheiro.', autor: 'Vespasiano', fonte: 'Segundo Suetônio', tipo: 'latim' },
+    { texto: 'Vox clamantis in deserto.', traducao: 'Voz que clama no deserto.', autor: 'Vulgata', fonte: 'João 1:23', tipo: 'latim' },
+    { texto: 'Condemnant quod non intellegunt.', traducao: 'Condenam o que não entendem.', autor: 'Provérbio latino', fonte: '', tipo: 'latim' }
+  ];
+
+  /* ==================== ELEMENTOS ==================== */
+  const cartao = document.getElementById('cartao');
+  const citacao = document.getElementById('citacao');
+  const traducaoEl = document.getElementById('traducao');
+  const etiqueta = document.getElementById('etiqueta');
+  const autorArea = document.getElementById('autor-area');
+  const autorEl = document.getElementById('autor');
+  const fonteEl = document.getElementById('fonte');
+  const btnFrase = document.getElementById('btn-frase');
+  const btnCopiar = document.getElementById('btn-copiar');
+  const contadorEl = document.getElementById('contador');
+  const preenchimento = document.getElementById('preenchimento');
+
+  const ROTULOS = {
+    biblia: '✝ Bíblia',
+    filosofia: '✦ Filósofo',
+    homens: '♛ Grande Homem',
+    mulheres: '✿ Grande Mulher',
+    guerra: '⚔ Guerra',
+    latim: '◈ Latim'
+  };
+
+  const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ==================== SORTEIO ALEATÓRIO SEM REPETIÇÃO ==================== */
+  let pool = [];
+  let fraseAtual = null;
+  let trocarTimer = null;
+  let ultimoClique = 0;
+
+  function embaralhar(lista) {
+    for (let i = lista.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [lista[i], lista[j]] = [lista[j], lista[i]];
+    }
+    return lista;
+  }
+
+  function sortear() {
+    if (!pool.length) pool = embaralhar([...frases]);
+    let escolhida = pool.pop();
+    /* garante que a nova frase seja diferente da que está na tela */
+    if (escolhida === fraseAtual && pool.length) {
+      const i = Math.floor(Math.random() * pool.length);
+      const troca = pool[i];
+      pool[i] = escolhida;
+      escolhida = troca;
+    }
+    return escolhida;
+  }
+
+  /* ==================== APLICAR A FRASE NO CARTÃO ==================== */
+  function aplicar(f) {
+    citacao.classList.remove('placeholder');
+    citacao.classList.toggle('latim', f.tipo === 'latim');
+    citacao.innerHTML = f.texto.split(' ')
+      .map((p, i) => '<span class="palavra" style="animation-delay:' + Math.min(i * 26, 780) + 'ms">' + p + '</span>')
+      .join(' ');
+
+    if (f.traducao) {
+      traducaoEl.textContent = f.traducao;
+      traducaoEl.classList.remove('oculto');
+    } else {
+      traducaoEl.textContent = '';
+      traducaoEl.classList.add('oculto');
+    }
+
+    etiqueta.textContent = ROTULOS[f.tipo] || f.tipo;
+    etiqueta.className = 'etiqueta ' + f.tipo;
+    autorEl.textContent = '— ' + f.autor;
+    fonteEl.textContent = f.fonte || '';
+    fonteEl.classList.toggle('oculto', !f.fonte);
+    autorArea.classList.remove('oculto');
+    btnCopiar.classList.remove('oculto');
+    cartao.classList.remove('trocando');
+
+    /* força o navegador a reiniciar a transição */
+    void cartao.offsetWidth;
+
+    const total = frases.length;
+    const vistas = total - pool.length;
+    contadorEl.textContent = 'Frase ' + vistas + ' de ' + total;
+    preenchimento.style.width = (vistas / total * 100) + '%';
+    fraseAtual = f;
+  }
+
+  /* ==================== REVELAR (com troca animada) ==================== */
+  function revelar(f) {
+    clearTimeout(trocarTimer);
+    cartao.classList.add('trocando');
+    trocarTimer = setTimeout(() => aplicar(f), reduzirMovimento ? 0 : 230);
+  }
+
+  /* ==================== EVENTOS ==================== */
+  btnFrase.addEventListener('click', (e) => {
+    const agora = Date.now();
+    if (agora - ultimoClique < 160) return; /* proteção contra duplo clique acidental */
+    ultimoClique = agora;
+
+    /* onda do clique */
+    const rect = btnFrase.getBoundingClientRect();
+    const onda = document.createElement('span');
+    onda.className = 'onda';
+    const tam = Math.max(rect.width, rect.height);
+    onda.style.width = onda.style.height = tam + 'px';
+    if (e.clientX && e.clientY) {
+      onda.style.left = (e.clientX - rect.left - tam / 2) + 'px';
+      onda.style.top = (e.clientY - rect.top - tam / 2) + 'px';
+    } else {
+      onda.style.left = (rect.width / 2 - tam / 2) + 'px';
+      onda.style.top = (rect.height / 2 - tam / 2) + 'px';
+    }
+    btnFrase.appendChild(onda);
+    setTimeout(() => onda.remove(), 650);
+
+    revelar(sortear());
+  });
+
+  btnCopiar.addEventListener('click', () => {
+    if (!fraseAtual) return;
+    let texto = '\u201C' + fraseAtual.texto + '\u201D';
+    if (fraseAtual.traducao) texto += ' (' + fraseAtual.traducao + ')';
+    texto += ' — ' + fraseAtual.autor + (fraseAtual.fonte ? ' (' + fraseAtual.fonte + ')' : '');
+    const avisar = () => {
+      btnCopiar.textContent = '✓ Copiada!';
+      setTimeout(() => { btnCopiar.textContent = 'Copiar frase'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(avisar).catch(() => copiarAlternativo(texto, avisar));
+    } else {
+      copiarAlternativo(texto, avisar);
+    }
+  });
+
+  function copiarAlternativo(texto, avisar) {
+    const area = document.createElement('textarea');
+    area.value = texto;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); avisar(); } catch (err) { /* ignora */ }
+    area.remove();
+  }
+
+  /* ==================== PARTÍCULAS DE BRASAS (FUNDO) ==================== */
+  (function () {
+    const canvas = document.getElementById('brasas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particulas = [];
+    const CORES = [
+      ['#ffd54a', .40], ['#f5c542', .25], ['#d81e35', .18],
+      ['#ff8a97', .10], ['#f8f3ea', .07]
+    ];
+
+    function corAleatoria() {
+      let r = Math.random();
+      for (const par of CORES) { if (r < par[1]) return par[0]; r -= par[1]; }
+      return '#ffd54a';
+    }
+
+    function redimensionar() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      const qtd = Math.min(85, Math.floor((W * H) / 16000));
+      particulas = [];
+      for (let i = 0; i < qtd; i++) {
+        particulas.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          raio: 0.6 + Math.random() * 1.8,
+          vel: 0.12 + Math.random() * 0.45,
+          desvio: Math.random() * Math.PI * 2,
+          desvioVel: 0.002 + Math.random() * 0.004,
+          fase: Math.random() * Math.PI * 2,
+          cor: corAleatoria()
+        });
+      }
+    }
+
+    function desenhar() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of particulas) {
+        p.y -= p.vel;
+        p.desvio += p.desvioVel;
+        p.x += Math.sin(p.desvio) * 0.3;
+        p.fase += 0.02;
+        if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
+        if (p.x < -12) p.x = W + 12;
+        if (p.x > W + 12) p.x = -12;
+        const alpha = 0.22 + 0.55 * Math.abs(Math.sin(p.fase));
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = p.cor;
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = p.cor;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.raio, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(desenhar);
+    }
+
+    window.addEventListener('resize', redimensionar);
+    redimensionar();
+    if (!reduzirMovimento) desenhar();
+  })();
+</script>
+</body>
+</html>
